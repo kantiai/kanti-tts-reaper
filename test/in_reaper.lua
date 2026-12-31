@@ -11,7 +11,10 @@ end
 
 local function lines(path)
   local t = {}
-  for l in io.lines(path) do l = l:gsub("\r", "") if l ~= "" then t[#t + 1] = l end end
+  for l in io.lines(path) do
+    local s = l:gsub("\r", "")
+    if s ~= "" then t[#t + 1] = s end
+  end
   return t
 end
 
