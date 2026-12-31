@@ -1,0 +1,50 @@
+name: Test in the real REAPER
+on:
+  push: { paths-ignore: [index.xml, "*.md", "*.png"] }
+  workflow_dispatch:
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq xvfb imagemagick libgtk-3-0 openbox >/dev/null
+          curl -sfL https://www.reaper.fm/files/7.x/reaper786_linux_x86_64.tar.xz | tar xJ -C /tmp
+          curl -sfL https://github.com/cfillion/reapack/releases/latest/download/reaper_reapack-x86_64.so -o /tmp/reapack.so || curl -sfL https://github.com/cfillion/reapack/releases/download/v1.2.6/reaper_reapack-x86_64.so -o /tmp/reapack.so
+          ls -l /tmp/reapack.so
+      - name: Run the scripts, straight from the repository
+        run: sh test/run_linux.sh /tmp/a ""
+      - name: Install through ReaPack, then run them
+        run: test ! -f index.xml || sh test/run_linux.sh /tmp/b "https://github.com/${{ github.repository }}/raw/main/index.xml"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: linux, path: "/tmp/*.png\n/tmp/*/result.txt" }
+  windows:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v4
+      - shell: pwsh
+        run: |
+          curl.exe -sfL https://www.reaper.fm/files/7.x/reaper786_x64-install.exe -o $env:TEMP\r.exe
+          Start-Process $env:TEMP\r.exe -ArgumentList '/S','/PORTABLE',"/D=C:\Jürgen REAPER" -Wait
+          New-Item -ItemType Directory -Force "C:\Jürgen REAPER\Scripts" | Out-Null
+          Copy-Item test\in_reaper.lua "C:\Jürgen REAPER\Scripts\__startup.lua"
+          $env:KANTI_REPO = "$PWD".Replace('\','/'); $env:KANTI_RESULT = "$PWD\result.txt"
+          $p = Start-Process "C:\Jürgen REAPER\reaper.exe" -ArgumentList '-new','-nosplash' -PassThru
+          foreach ($i in 1..60) { if (Test-Path result.txt) { break }; Start-Sleep 2 }
+          Get-Content result.txt; Stop-Process -Id $p.Id -Force
+          if (-not (Select-String -Path result.txt -Pattern '^PASS$')) { exit 1 }
+  index:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq pandoc libgit2-dev cmake pkg-config >/dev/null
+          sudo gem install --no-document reapack-index
+          reapack-index --check
+          git config user.name "Kanti AI"; git config user.email desk@kantiai.com
+          reapack-index --rebuild --name "Kanti AI" --output index.xml --url-template 'https://github.com/kantiai/kanti-tts-reaper/raw/$commit/$path'
+          cat index.xml
+      - uses: actions/upload-artifact@v4
+        with: { name: index, path: index.xml }
