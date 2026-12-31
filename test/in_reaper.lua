@@ -74,7 +74,7 @@ local function run(folder)
   reaper.Main_OnCommand(40295, 0) -- zoom to the project
   local file = reaper.GetMediaSourceFileName(reaper.GetMediaItemTake_Source(reaper.GetActiveTake(reaper.GetTrackMediaItem(track, 0))))
   say("file: " .. file)
-  assert(not project or file:find("Jürgen", 1, true), "the file is not in the project folder")
+  assert(not project or file:find("J.-rgen.Media"), "the file is not in the project folder")
   say("REAPER " .. reaper.GetAppVersion())
 end
 
