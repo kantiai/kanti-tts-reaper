@@ -9,16 +9,16 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq xvfb imagemagick libgtk-3-0 openbox >/dev/null
-          curl -sfL https://www.reaper.fm/files/7.x/reaper786_linux_x86_64.tar.xz | tar xJ -C /tmp
-          curl -sfL https://github.com/cfillion/reapack/releases/latest/download/reaper_reapack-x86_64.so -o /tmp/reapack.so || curl -sfL https://github.com/cfillion/reapack/releases/download/v1.2.6/reaper_reapack-x86_64.so -o /tmp/reapack.so
-          ls -l /tmp/reapack.so
+          curl -sfL https://www.reaper.fm/files/7.x/reaper786_linux_x86_64.tar.xz | tar xJ -C $RUNNER_TEMP
+          curl -sfL https://github.com/cfillion/reapack/releases/latest/download/reaper_reapack-x86_64.so -o $RUNNER_TEMP/reapack.so || curl -sfL https://github.com/cfillion/reapack/releases/download/v1.2.6/reaper_reapack-x86_64.so -o $RUNNER_TEMP/reapack.so
+          ls -l $RUNNER_TEMP; mkdir out
       - name: Run the scripts, straight from the repository
-        run: sh test/run_linux.sh /tmp/a ""
+        run: sh test/run_linux.sh $PWD/out/a ""
       - name: Install through ReaPack, then run them
-        run: test ! -f index.xml || sh test/run_linux.sh /tmp/b "https://github.com/${{ github.repository }}/raw/main/index.xml"
+        run: test ! -f index.xml || sh test/run_linux.sh $PWD/out/b "https://github.com/${{ github.repository }}/raw/main/index.xml"
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: linux, path: "/tmp/*.png\n/tmp/*/result.txt" }
+        with: { name: linux, path: "out/*.png\nout/*/*.txt" }
   windows:
     runs-on: windows-2025
     steps:
@@ -32,8 +32,14 @@ jobs:
           $env:KANTI_REPO = "$PWD".Replace('\','/'); $env:KANTI_RESULT = "$PWD\result.txt"
           $p = Start-Process "C:\Jürgen REAPER\reaper.exe" -ArgumentList '-new','-nosplash' -PassThru
           foreach ($i in 1..60) { if (Test-Path result.txt) { break }; Start-Sleep 2 }
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds; $m = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+          [System.Drawing.Graphics]::FromImage($m).CopyFromScreen(0, 0, 0, 0, $m.Size); $m.Save("$PWD\windows.png")
           Get-Content result.txt; Stop-Process -Id $p.Id -Force
           if (-not (Select-String -Path result.txt -Pattern '^PASS$')) { exit 1 }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: windows, path: windows.png }
   index:
     runs-on: ubuntu-24.04
     steps:

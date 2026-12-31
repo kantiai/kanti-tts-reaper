@@ -2,11 +2,11 @@
 # run_linux.sh WORK_FOLDER INDEX_URL : starts REAPER on a screen nobody sees and waits for the result.
 set -eu
 W="$1"; mkdir -p "$W"
-cp -R /tmp/reaper_linux_x86_64/REAPER "$W/app"
+cp -R $RUNNER_TEMP/reaper_linux_x86_64/REAPER "$W/app"
 touch "$W/app/reaper.ini"            # a reaper.ini here makes it portable
 mkdir -p "$W/app/Scripts" "$W/app/UserPlugins"
 cp test/in_reaper.lua "$W/app/Scripts/__startup.lua"
-[ -z "$2" ] || cp /tmp/reapack.so "$W/app/UserPlugins/reaper_reapack-x86_64.so"
+[ -z "$2" ] || cp $RUNNER_TEMP/reapack.so "$W/app/UserPlugins/reaper_reapack-x86_64.so"
 export KANTI_REPO="$PWD" KANTI_RESULT="$W/result.txt" KANTI_INDEX="$2"
 export DISPLAY=":$((90 + $$ % 9))"
 Xvfb "$DISPLAY" -screen 0 1440x900x24 >/dev/null 2>&1 & X=$!
