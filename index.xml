@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<index version="1" name="Kanti AI" commit="c6d43009406f3bf3ba311a623d06c838c09e4067">
+  <category name="Voice">
+    <reapack name="Kanti Tiny - Speak a line.lua" type="script" desc="Kanti Tiny: offline text to speech">
+      <metadata>
+        <description><![CDATA[{\rtf1\ansi\deff0{\fonttbl{\f0 \fswiss Helvetica;}{\f1 \fmodern Courier;}}
+{\colortbl;\red255\green0\blue0;\red0\green0\blue255;}
+\widowctrl\hyphauto
+
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel0 \b \fs36 Kanti Tiny: offline text to speech\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Type a line and it is on your track. A small English voice that speaks offline, 254 KB.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Good for scratch narration, game dialogue, timing a script before the actor comes, and voice cues.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\b Kanti Tiny - Speak a line}: type a sentence. The take lands at the edit cursor.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab {\b Kanti Tiny - Voice the notes of selected items}: write lines in item notes, select the items, and every line is spoken at its place.\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 You get a 24 kHz mono WAV file in your project folder. No account, no API key and no network request when it speaks. English only.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Hear it in your browser first: https://kantiai.com/?utm_source=reapack&utm_medium=listing\par}
+}
+]]></description>
+        <link rel="website" href="https://kantiai.com/?utm_source=reapack&amp;utm_medium=listing">Hear the voice</link>
+        <link rel="website" href="https://github.com/kantiai/kanti-tts-reaper">Source code</link>
+        <link rel="screenshot">https://raw.githubusercontent.com/kantiai/kanti-tts-reaper/main/preview.png</link>
+      </metadata>
+      <version name="1.0.1" author="Kanti AI" time="2026-12-31T14:20:55Z">
+        <changelog><![CDATA[First release]]></changelog>
+        <source main="main">https://github.com/kantiai/kanti-tts-reaper/raw/c6d43009406f3bf3ba311a623d06c838c09e4067/Voice/Kanti%20Tiny%20-%20Speak%20a%20line.lua</source>
+        <source main="main" file="Kanti Tiny - Voice the notes of selected items.lua">https://github.com/kantiai/kanti-tts-reaper/raw/c6d43009406f3bf3ba311a623d06c838c09e4067/Voice/Kanti%20Tiny%20-%20Voice%20the%20notes%20of%20selected%20items.lua</source>
+        <source file="kanti/kanti.lua">https://github.com/kantiai/kanti-tts-reaper/raw/c6d43009406f3bf3ba311a623d06c838c09e4067/Voice/kanti/kanti.lua</source>
+        <source platform="darwin-arm64" file="kanti/kanti-tts">https://github.com/kantiai/kanti-tts-reaper/raw/c6d43009406f3bf3ba311a623d06c838c09e4067/Voice/kanti/bin/darwin-arm64/kanti-tts</source>
+        <source platform="darwin64" file="kanti/kanti-tts">https://github.com/kantiai/kanti-tts-reaper/raw/c6d43009406f3bf3ba311a623d06c838c09e4067/Voice/kanti/bin/darwin-x86_64/kanti-tts</source>
+        <source platform="linux64" file="kanti/kanti-tts">https://github.com/kantiai/kanti-tts-reaper/raw/c6d43009406f3bf3ba311a623d06c838c09e4067/Voice/kanti/bin/linux-x86_64/kanti-tts</source>
+        <source platform="linux-aarch64" file="kanti/kanti-tts">https://github.com/kantiai/kanti-tts-reaper/raw/c6d43009406f3bf3ba311a623d06c838c09e4067/Voice/kanti/bin/linux-aarch64/kanti-tts</source>
+        <source platform="win64" file="kanti/kanti-tts.exe">https://github.com/kantiai/kanti-tts-reaper/raw/c6d43009406f3bf3ba311a623d06c838c09e4067/Voice/kanti/bin/windows-x86_64/kanti-tts.exe</source>
+        <source platform="windows-arm64ec" file="kanti/kanti-tts.exe">https://github.com/kantiai/kanti-tts-reaper/raw/c6d43009406f3bf3ba311a623d06c838c09e4067/Voice/kanti/bin/windows-x86_64/kanti-tts.exe</source>
+      </version>
+    </reapack>
+  </category>
+</index>
