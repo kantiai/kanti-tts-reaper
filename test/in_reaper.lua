@@ -28,6 +28,8 @@ local function checksum(path)
 end
 
 local function run(folder)
+  local project = os.getenv("KANTI_PROJECT")
+  if project and project ~= "" then reaper.Main_SaveProjectEx(0, project, 0) end
   local kanti = dofile(folder .. "kanti/kanti.lua")
   local want = lines(repo .. "/test/expected.txt")
   local tmp = result .. ".wav"
@@ -70,6 +72,9 @@ local function run(folder)
   assert(reaper.CountTrackMediaItems(track) == 1, "one undo did not take the notes back")
   reaper.Undo_DoRedo2(0)
   reaper.Main_OnCommand(40295, 0) -- zoom to the project
+  local file = reaper.GetMediaSourceFileName(reaper.GetMediaItemTake_Source(reaper.GetActiveTake(reaper.GetTrackMediaItem(track, 0))))
+  say("file: " .. file)
+  assert(not project or file:find("Jürgen", 1, true), "the file is not in the project folder")
   say("REAPER " .. reaper.GetAppVersion())
 end
 
