@@ -29,7 +29,7 @@ end
 
 local function run(folder)
   local project = os.getenv("KANTI_PROJECT")
-  if project and project ~= "" then reaper.Main_SaveProjectEx(0, project, 0) end
+  if project and project ~= "" then reaper.Main_SaveProjectEx(0, project, 8) end
   local kanti = dofile(folder .. "kanti/kanti.lua")
   local want = lines(repo .. "/test/expected.txt")
   local tmp = result .. ".wav"
